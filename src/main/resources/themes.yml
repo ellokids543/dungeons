@@ -1,0 +1,47 @@
+# Block palettes for procedurally built rooms. Use any block; "light" must be a block that emits light.
+themes:
+  catacombs:
+    floor: STONE_BRICKS
+    floor2: CRACKED_STONE_BRICKS
+    wall: MOSSY_STONE_BRICKS
+    ceiling: STONE_BRICKS
+    pillar: POLISHED_ANDESITE
+    accent: CHISELED_STONE_BRICKS
+    light: SHROOMLIGHT
+    frame: CHISELED_STONE_BRICKS
+  temple:
+    floor: MOSSY_STONE_BRICKS
+    floor2: MOSS_BLOCK
+    wall: MOSSY_COBBLESTONE
+    ceiling: MOSSY_STONE_BRICKS
+    pillar: STRIPPED_JUNGLE_LOG
+    accent: CHISELED_STONE_BRICKS
+    light: VERDANT_FROGLIGHT
+    frame: STRIPPED_JUNGLE_WOOD
+  frozen:
+    floor: SNOW_BLOCK
+    floor2: CALCITE
+    wall: PACKED_ICE
+    ceiling: BLUE_ICE
+    pillar: QUARTZ_PILLAR
+    accent: QUARTZ_BRICKS
+    light: SEA_LANTERN
+    frame: QUARTZ_BRICKS
+  citadel:
+    floor: NETHER_BRICKS
+    floor2: CRACKED_NETHER_BRICKS
+    wall: RED_NETHER_BRICKS
+    ceiling: NETHER_BRICKS
+    pillar: CHISELED_POLISHED_BLACKSTONE
+    accent: GILDED_BLACKSTONE
+    light: GLOWSTONE
+    frame: POLISHED_BLACKSTONE_BRICKS
+  abyss:
+    floor: BLACKSTONE
+    floor2: POLISHED_BLACKSTONE
+    wall: DEEPSLATE_BRICKS
+    ceiling: DEEPSLATE_TILES
+    pillar: CRYING_OBSIDIAN
+    accent: PURPUR_PILLAR
+    light: PEARLESCENT_FROGLIGHT
+    frame: OBSIDIAN

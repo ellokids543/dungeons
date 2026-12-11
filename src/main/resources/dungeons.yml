@@ -1,0 +1,257 @@
+# Dungeon definitions. Add more by copying an entry (or /dungeonadmin dungeon create <id> <rank> <boss>).
+# rooms.min/max = main-path rooms (start, combat, elite, mini-boss, boss; corridors are extra).
+# treasure / puzzle = side rooms (single number or [min, max]).
+# scaling.* arrays are indexed by the number of players who ENTER the run (1..5) and are fixed for the whole run.
+# Rewards: type ITEM (material, amount "a-b", name, lore, enchants), COMMAND (command with {player} {amount}),
+#          XP, LEVELS.  Use COMMAND for currencies, e.g. command: "eco give {player} {amount}".
+dungeons:
+  forgotten_catacombs:
+    name: "Forgotten Catacombs"
+    rank: D
+    icon: SKELETON_SKULL
+    theme: catacombs
+    description:
+      - "A crumbling crypt beneath an abandoned"
+      - "chapel. The restless dead stir within."
+    recommended:
+      armor: "Full iron armor"
+      weapon: "Iron sword or bow (~6 attack damage)"
+      preparation: "Food, 2 healing potions, a shield"
+    boss: crypt_warden
+    rooms: {min: 6, max: 8}
+    elites: 0
+    minibosses: 0
+    treasure: [1, 1]
+    puzzle: [0, 0]
+    corridor-chance: 0.35
+    mobs:
+      normal: [ZOMBIE, SKELETON, HUSK]
+      elite: [WITHER_SKELETON, ZOMBIE]
+      armor: CHAINMAIL
+      weapon: IRON_SWORD
+    mob-stats: {health: 1.0, damage: 1.0}
+    scaling:
+      health: [1.0, 1.6, 2.2, 2.8, 3.4]
+      damage: [1.0, 1.1, 1.2, 1.3, 1.4]
+      mobs: [1.0, 1.5, 2.0, 2.5, 3.0]
+      boss-health: [1.0, 1.8, 2.6, 3.4, 4.2]
+    modifiers: {min: 1, max: 1}
+    rewards:
+      guaranteed:
+        - {type: XP, amount: 400}
+        - {type: ITEM, material: IRON_INGOT, amount: "8-16"}
+      rolls: 1
+      pool:
+        - {type: ITEM, weight: 5, material: GOLD_INGOT, amount: "4-8"}
+        - {type: ITEM, weight: 3, material: DIAMOND, amount: "1-2"}
+        - {type: ITEM, weight: 2, material: IRON_SWORD, amount: 1, name: "<gray>Warden's Blade", enchants: {sharpness: 2, unbreaking: 1}}
+    treasure-loot:
+      rolls: "2-3"
+      items:
+        - {weight: 6, material: BREAD, amount: "4-8"}
+        - {weight: 5, material: IRON_INGOT, amount: "2-5"}
+        - {weight: 3, material: GOLD_INGOT, amount: "1-4"}
+        - {weight: 2, material: EMERALD, amount: "1-3"}
+        - {weight: 1, material: DIAMOND, amount: 1}
+
+  overgrown_temple:
+    name: "Overgrown Temple"
+    rank: C
+    icon: MOSSY_STONE_BRICKS
+    theme: temple
+    description:
+      - "A jungle temple swallowed by vines and"
+      - "spores. Its stone guardian still stands."
+    recommended:
+      armor: "Full iron armor with Protection I-II"
+      weapon: "Iron/diamond sword (~7 attack damage) or a Power bow"
+      preparation: "Milk or antidotes for poison, 3 healing potions"
+    boss: verdant_colossus
+    rooms: {min: 8, max: 11}
+    elites: 1
+    minibosses: 0
+    treasure: [1, 2]
+    puzzle: [0, 1]
+    corridor-chance: 0.4
+    mobs:
+      normal: [ZOMBIE, SPIDER, CAVE_SPIDER, SKELETON]
+      elite: [VINDICATOR, SPIDER]
+      armor: IRON
+      weapon: STONE_AXE
+    mob-stats: {health: 1.15, damage: 1.1}
+    scaling:
+      health: [1.0, 1.6, 2.2, 2.8, 3.4]
+      damage: [1.0, 1.1, 1.2, 1.3, 1.4]
+      mobs: [1.0, 1.5, 2.0, 2.5, 3.0]
+      boss-health: [1.0, 1.8, 2.6, 3.4, 4.2]
+    modifiers: {min: 1, max: 2}
+    rewards:
+      guaranteed:
+        - {type: XP, amount: 800}
+        - {type: ITEM, material: EMERALD, amount: "6-12"}
+      rolls: 2
+      pool:
+        - {type: ITEM, weight: 5, material: DIAMOND, amount: "2-4"}
+        - {type: ITEM, weight: 3, material: GOLDEN_APPLE, amount: "1-2"}
+        - {type: ITEM, weight: 2, material: DIAMOND_CHESTPLATE, amount: 1, name: "<green>Colossus Plate", enchants: {protection: 2, unbreaking: 2}}
+    treasure-loot:
+      rolls: "2-4"
+      items:
+        - {weight: 6, material: COOKED_BEEF, amount: "4-8"}
+        - {weight: 5, material: EMERALD, amount: "2-5"}
+        - {weight: 4, material: GOLD_INGOT, amount: "3-6"}
+        - {weight: 2, material: DIAMOND, amount: "1-2"}
+        - {weight: 1, material: GOLDEN_APPLE, amount: 1}
+
+  frozen_depths:
+    name: "Frozen Depths"
+    rank: B
+    icon: BLUE_ICE
+    theme: frozen
+    description:
+      - "Glacial caverns where the cold itself hunts."
+      - "Skjorn rules the frozen deep."
+    recommended:
+      armor: "Full diamond armor, Protection III+"
+      weapon: "Diamond sword Sharpness III (~9 attack damage)"
+      preparation: "Fire resistance not needed - bring speed, healing and a ranged weapon"
+    boss: skjorn
+    rooms: {min: 10, max: 14}
+    elites: 2
+    minibosses: 1
+    treasure: [1, 2]
+    puzzle: [1, 1]
+    corridor-chance: 0.4
+    mobs:
+      normal: [STRAY, ZOMBIE, SKELETON, HUSK]
+      elite: [VINDICATOR, STRAY]
+      miniboss: [VINDICATOR]
+      armor: DIAMOND
+      weapon: IRON_AXE
+    mob-stats: {health: 1.3, damage: 1.2}
+    scaling:
+      health: [1.0, 1.7, 2.4, 3.1, 3.8]
+      damage: [1.0, 1.1, 1.2, 1.3, 1.4]
+      mobs: [1.0, 1.5, 2.0, 2.5, 3.0]
+      boss-health: [1.0, 1.9, 2.8, 3.7, 4.6]
+    modifiers: {min: 1, max: 2}
+    rewards:
+      guaranteed:
+        - {type: XP, amount: 1500}
+        - {type: ITEM, material: DIAMOND, amount: "4-8"}
+      rolls: 2
+      pool:
+        - {type: ITEM, weight: 5, material: DIAMOND, amount: "3-6"}
+        - {type: ITEM, weight: 3, material: ENCHANTED_GOLDEN_APPLE, amount: 1}
+        - {type: ITEM, weight: 2, material: DIAMOND_SWORD, amount: 1, name: "<aqua>Frostbite", enchants: {sharpness: 4, unbreaking: 3, looting: 2}}
+    treasure-loot:
+      rolls: "3-4"
+      items:
+        - {weight: 5, material: COOKED_SALMON, amount: "6-12"}
+        - {weight: 5, material: DIAMOND, amount: "1-3"}
+        - {weight: 3, material: LAPIS_LAZULI, amount: "8-16"}
+        - {weight: 2, material: GOLDEN_APPLE, amount: "1-2"}
+        - {weight: 1, material: ENCHANTED_GOLDEN_APPLE, amount: 1}
+
+  nether_citadel:
+    name: "Nether Citadel"
+    rank: A
+    icon: NETHER_BRICKS
+    theme: citadel
+    description:
+      - "A fortress of the piglin warlords, deep in"
+      - "the fires. Malgrath holds the throne."
+    recommended:
+      armor: "Full diamond/netherite armor, Protection IV, Fire Protection"
+      weapon: "Netherite sword Sharpness IV-V (~11 attack damage)"
+      preparation: "Fire resistance potions, golden apples, a strong shield"
+    boss: malgrath
+    rooms: {min: 13, max: 17}
+    elites: 3
+    minibosses: 1
+    treasure: 2
+    puzzle: [1, 2]
+    corridor-chance: 0.4
+    mobs:
+      normal: [ZOMBIFIED_PIGLIN, PIGLIN_BRUTE, WITHER_SKELETON, BLAZE]
+      elite: [PIGLIN_BRUTE, WITHER_SKELETON]
+      miniboss: [PIGLIN_BRUTE]
+      armor: NETHERITE
+      weapon: GOLDEN_AXE
+    mob-stats: {health: 1.5, damage: 1.35}
+    scaling:
+      health: [1.0, 1.7, 2.4, 3.1, 3.8]
+      damage: [1.0, 1.12, 1.24, 1.36, 1.5]
+      mobs: [1.0, 1.5, 2.0, 2.5, 3.0]
+      boss-health: [1.0, 1.9, 2.8, 3.7, 4.6]
+    modifiers: {min: 2, max: 2}
+    rewards:
+      guaranteed:
+        - {type: XP, amount: 3000}
+        - {type: ITEM, material: GOLD_BLOCK, amount: "2-4"}
+        - {type: ITEM, material: DIAMOND, amount: "6-10"}
+      rolls: 2
+      pool:
+        - {type: ITEM, weight: 5, material: NETHERITE_SCRAP, amount: "1-3"}
+        - {type: ITEM, weight: 3, material: ENCHANTED_GOLDEN_APPLE, amount: "1-2"}
+        - {type: ITEM, weight: 2, material: NETHERITE_AXE, amount: 1, name: "<red>Warlord's Cleaver", enchants: {sharpness: 5, unbreaking: 3, efficiency: 4}}
+    treasure-loot:
+      rolls: "3-5"
+      items:
+        - {weight: 5, material: COOKED_PORKCHOP, amount: "8-16"}
+        - {weight: 5, material: GOLD_INGOT, amount: "6-12"}
+        - {weight: 4, material: DIAMOND, amount: "2-4"}
+        - {weight: 2, material: NETHERITE_SCRAP, amount: 1}
+        - {weight: 2, material: ENCHANTED_GOLDEN_APPLE, amount: 1}
+
+  the_abyss:
+    name: "The Abyss"
+    rank: S
+    icon: CRYING_OBSIDIAN
+    theme: abyss
+    description:
+      - "Beyond the edge of the world, the void hungers."
+      - "Few return from Xaltherion's domain."
+    recommended:
+      armor: "Full netherite armor, Protection IV, Blast/Projectile Protection"
+      weapon: "Netherite sword Sharpness V (~12+ attack damage) and a Power V bow"
+      preparation: "Totems, enchanted golden apples, regeneration/strength potions, a full party"
+    boss: xaltherion
+    rooms: {min: 16, max: 22}
+    elites: 4
+    minibosses: 2
+    treasure: [2, 3]
+    puzzle: [1, 2]
+    corridor-chance: 0.4
+    mobs:
+      normal: [ENDERMAN, WITHER_SKELETON, SKELETON, ZOMBIE]
+      elite: [WITHER_SKELETON, ENDERMAN]
+      miniboss: [WITHER_SKELETON, ENDERMAN]
+      armor: NETHERITE
+      weapon: NETHERITE_SWORD
+    mob-stats: {health: 1.8, damage: 1.5}
+    scaling:
+      health: [1.0, 1.8, 2.6, 3.4, 4.2]
+      damage: [1.0, 1.12, 1.24, 1.36, 1.5]
+      mobs: [1.0, 1.5, 2.0, 2.5, 3.0]
+      boss-health: [1.0, 2.0, 3.0, 4.0, 5.0]
+    modifiers: {min: 2, max: 3}
+    rewards:
+      guaranteed:
+        - {type: XP, amount: 6000}
+        - {type: ITEM, material: NETHERITE_INGOT, amount: "1-2"}
+        - {type: ITEM, material: DIAMOND_BLOCK, amount: "1-2"}
+      rolls: 3
+      pool:
+        - {type: ITEM, weight: 5, material: NETHERITE_INGOT, amount: 1}
+        - {type: ITEM, weight: 3, material: ENCHANTED_GOLDEN_APPLE, amount: "2-3"}
+        - {type: ITEM, weight: 2, material: TOTEM_OF_UNDYING, amount: 1}
+        - {type: ITEM, weight: 1, material: NETHERITE_SWORD, amount: 1, name: "<dark_purple>Voidreaver", enchants: {sharpness: 5, unbreaking: 3, mending: 1, looting: 3}}
+    treasure-loot:
+      rolls: "4-6"
+      items:
+        - {weight: 5, material: GOLDEN_CARROT, amount: "8-16"}
+        - {weight: 4, material: DIAMOND, amount: "3-6"}
+        - {weight: 3, material: NETHERITE_SCRAP, amount: "1-2"}
+        - {weight: 2, material: ENCHANTED_GOLDEN_APPLE, amount: 1}
+        - {weight: 1, material: TOTEM_OF_UNDYING, amount: 1}

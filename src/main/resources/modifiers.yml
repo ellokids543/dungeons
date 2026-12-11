@@ -1,0 +1,68 @@
+# Run modifiers, rolled randomly per run (count set per dungeon). Multipliers stack multiplicatively.
+# hazard: METEORS | LIGHTNING | POISON_FOG   (at most one hazard modifier is rolled per run)
+modifiers:
+  tough:
+    name: "Tough Enemies"
+    description: "Enemies have 30% more health."
+    weight: 12
+    enemy-health: 1.3
+  brutal:
+    name: "Brutal Enemies"
+    description: "Enemies deal 25% more damage."
+    weight: 12
+    enemy-damage: 1.25
+  swift:
+    name: "Swift Enemies"
+    description: "Enemies move 20% faster."
+    weight: 10
+    enemy-speed: 1.2
+  grievous:
+    name: "Grievous Wounds"
+    description: "All healing is halved."
+    weight: 8
+    healing: 0.5
+  elite_surge:
+    name: "Elite Surge"
+    description: "Combat rooms may contain extra elite enemies."
+    weight: 8
+    extra-elites: 2
+    min-rank: C
+  meteor_storm:
+    name: "Meteor Storm"
+    description: "Meteors periodically crash down on players."
+    weight: 7
+    hazard: METEORS
+    hazard-interval: 14
+    min-rank: C
+  storm_caller:
+    name: "Storm Caller"
+    description: "Lightning strikes target players."
+    weight: 7
+    hazard: LIGHTNING
+    hazard-interval: 12
+    min-rank: B
+  toxic_air:
+    name: "Toxic Air"
+    description: "Poisonous fumes periodically fill rooms."
+    weight: 7
+    hazard: POISON_FOG
+    hazard-interval: 16
+  bountiful:
+    name: "Bountiful"
+    description: "+50% rewards, but enemies have 15% more health."
+    weight: 8
+    rewards: 1.5
+    enemy-health: 1.15
+  glass_cannon:
+    name: "Glass Cannon"
+    description: "Enemies have 25% less health but deal 50% more damage."
+    weight: 6
+    enemy-health: 0.75
+    enemy-damage: 1.5
+  fortified_boss:
+    name: "Fortified Boss"
+    description: "The boss has 25% more health. +20% rewards."
+    weight: 6
+    boss-health: 1.25
+    rewards: 1.2
+    min-rank: B

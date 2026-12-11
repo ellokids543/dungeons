@@ -1,0 +1,25 @@
+# DungeonPlugin main settings. Dungeons, rooms, bosses, modifiers and themes live in their own files.
+prefix: "<dark_gray>[<dark_purple>Dungeon<dark_gray>] <gray>"
+
+attempts:
+  max: 3             # attempts per player, shared across ALL dungeons and ranks
+  window-hours: 24   # rolling window (an attempt returns 24h after it was used)
+
+instances:
+  max: 6                   # simultaneously running/preparing dungeons (each gets its own isolated slot)
+  extent: 12               # max distance in rooms-cells from the start room (layout bounding box)
+  generation-attempts: 300 # layout candidates tried per generation before giving up
+  generation-retries: 4    # whole-dungeon rebuilds if post-build validation fails
+
+build:
+  ms-per-tick: 12          # time budget per tick spent placing blocks (keeps TPS smooth)
+
+party:
+  invite-timeout-seconds: 60
+
+run:
+  completion-delay-seconds: 15  # time between boss kill and return home (loot pickup time)
+  keep-inventory: true          # inventory is kept on death inside a dungeon
+  max-deaths: 0                 # 0 = unlimited. Otherwise a player who dies more often is removed (forfeit)
+  max-mobs-per-room: 24
+  command-whitelist: [dungeon, dng, dungeons, msg, tell, w, r, reply, help, list, me]

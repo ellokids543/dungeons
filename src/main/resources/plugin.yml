@@ -1,0 +1,27 @@
+name: DungeonPlugin
+version: '${project.version}'
+main: com.dungeonplugin.DungeonPlugin
+api-version: '26.1'
+description: Procedurally generated, party-based dungeons with ranks, unique bosses, modifiers and daily attempts.
+author: DungeonPlugin
+commands:
+  dungeon:
+    description: Open the dungeon selector and manage your party.
+    aliases: [dng, dungeons]
+    usage: /dungeon [party <invite|accept|leave|kick|disband|chat|forfeit|list>] | start <id> | cancel
+    permission: dungeon.use
+  dungeonadmin:
+    description: Dungeon administration.
+    aliases: [da]
+    usage: /dungeonadmin help
+    permission: dungeon.admin
+permissions:
+  dungeon.use:
+    description: Use dungeons and parties.
+    default: true
+  dungeon.admin:
+    description: Administer dungeons, rooms, bosses, modifiers, rewards and attempts.
+    default: op
+  dungeon.admin.bypass:
+    description: Bypass dungeon world protections (build, teleport, commands). Not granted by default, not even to ops.
+    default: false
