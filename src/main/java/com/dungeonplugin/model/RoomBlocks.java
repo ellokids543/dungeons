@@ -31,7 +31,7 @@ public final class RoomBlocks {
             BlockData[] arr = new BlockData[palette.length];
             for (int i = 0; i < arr.length; i++) {
                 BlockData b = Bukkit.createBlockData(palette[i]);
-                for (int k = 0; k < q; k++) b = b.rotate(StructureRotation.CLOCKWISE_90);
+                for (int k = 0; k < q; k++) b.rotate(StructureRotation.CLOCKWISE_90);
                 arr[i] = b;
             }
             cache[q] = arr;
